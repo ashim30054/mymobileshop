@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="header"></div>
+    <h1>Welcome to MyMobileShop</h1>
+    <h2>Products:</h2>
+    <div id="product"></div>
+    <div id="footer"></div>
+
+    <script src="common.js"></script>
+    <script src="data.js"></script>
+    <script>
+        let p = JSON.parse(localStorage.getItem("product"));
+        document.getElementById("product").innerHTML = `
+            <img src="${p.image}" width="200">
+            <h2>${p.name}</h2>
+            <p>Price: Rs.${p.price}</p>
+            <a href="product.html">View details</a>
+        `;
+    </script>
+</body>
+</html>

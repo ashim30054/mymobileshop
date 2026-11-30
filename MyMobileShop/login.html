@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="header"></div>
+    <h1>Login!</h1>
+    <form id="loginform">
+        <label>Email:</label>
+        <input type="email" id="email" placeholder="Enter email:" required>
+        <label>Password:</label>
+        <input type="password" id="password" placeholder="Enter password:" required>
+        <button type="submit">Login</button>
+    </form>
+    <p id="msg"></p>
+    <p>New User? <a href="signup.html">Register here</a></p>
+    <div id="footer"></div>
+    <script src="common.js"></script>
+    <script>
+        document.getElementById("loginform").addEventListener("submit", function(e){
+            e.preventDefault();
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+            let user = JSON.parse(localStorage.getItem("user"));
+            if(user && user.email === email && user.password === password){
+                localStorage.setItem("currentUser", user.name);
+                document.getElementById("msg").innerHTML = "Login succussful. Welcome " + user.name;
+                alert("Logged in successfully");
+                window.location.href = "index.html";
+            }
+            else{
+                document.getElementById("msg").innerHTML = "Invalid email or password";
+            }
+
+        });
+    </script>
+</body>
+</html>

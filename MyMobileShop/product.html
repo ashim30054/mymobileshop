@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="header"></div>
+    <h2>Product Details</h2>
+    <div id="details"></div>
+    <a href="index.html">Back to home page</a>
+    <div id="footer"></div>
+
+    <script src="common.js"></script>
+    <script src="data.js"></script>
+    <script>
+        let p = JSON.parse(localStorage.getItem("product"));
+        document.getElementById("details").innerHTML = `
+            <img src="${p.image}" width="200">
+            <h2>${p.name}</h2>
+            <p>ID: ${p.id}</p>
+            <p>Price: Rs.${p.price}</p>
+            <p>Description: ${p.description}</p>
+            <button onclick="buyProduct()">Buy Now</button>
+        `;
+
+        function buyProduct(){
+            let user = localStorage.getItem("currentUser");
+            if(user){
+                alert("Thanks " + user + " for purchasing this product");
+            }
+            else{
+                alert("Please login first");
+                window.location.href = "login.html";
+            }
+        };
+    </script>
+</body>
+</html>
